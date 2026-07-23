@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PUBG Store — UC, Royale Pass, Accounts & Gift Cards</title>
+  <meta name="description" content="Premium PUBG Mobile digital store. Buy UC, Royale Pass, accounts, upgrades & gift cards. Instant delivery, secure checkout, 24/7 support." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎮%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <!-- ===== Header ===== -->
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" data-nav="home" href="#home">
+        <span class="brand-logo">🎮</span>
+        <span><b>PUBG</b> Store<small data-i18n="header.brandTag">Digital Gaming Store</small></span>
+      </a>
+
+      <nav class="nav" id="mainNav">
+        <a data-nav="home" data-i18n="nav.home">Home</a>
+        <a data-nav="shop" data-i18n="nav.shop">Shop</a>
+        <a data-nav="shop:uc" data-i18n="nav.uc">UC Top-Up</a>
+        <a data-nav="shop:royale" data-i18n="nav.royale">Royale Pass</a>
+        <a data-nav="shop:accounts" data-i18n="nav.accounts">Accounts</a>
+        <a data-nav="faq" data-i18n="nav.faq">FAQ</a>
+        <a data-nav="admin" data-i18n="nav.admin">Admin</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="search-box">
+          <span class="icon">🔍</span>
+          <input id="searchInput" type="search" placeholder="Search products…" data-i18n-ph="header.search" autocomplete="off" />
+        </div>
+        <select class="cur-select" id="currencySel" title="Currency"></select>
+        <button class="icon-btn lang-toggle" id="langToggle" title="Language">EN</button>
+        <button class="icon-btn" id="themeToggle" title="Theme">🌙</button>
+        <button class="icon-btn" id="accountBtn" title="Account">👤</button>
+        <button class="icon-btn" id="cartBtn" title="Cart">🛒<span class="cart-count hidden" id="cartCount">0</span></button>
+        <button class="icon-btn menu-toggle" id="menuToggle" title="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Main (rendered by app.js) ===== -->
+  <main id="app"></main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="about">
+          <div class="brand"><span class="brand-logo">🎮</span><span><b>PUBG</b> Store</span></div>
+          <p data-i18n="footer.about">Premium PUBG Mobile digital marketplace. Instant, secure & trusted.</p>
+          <div class="socials">
+            <a href="#" title="Discord">💬</a><a href="#" title="Instagram">📸</a>
+            <a href="#" title="YouTube">▶️</a><a href="#" title="Telegram">✈️</a>
+          </div>
+        </div>
+        <div>
+          <h4 data-i18n="footer.links">Quick Links</h4>
+          <ul>
+            <li><a data-nav="home" data-i18n="nav.home">Home</a></li>
+            <li><a data-nav="shop" data-i18n="nav.shop">Shop</a></li>
+            <li><a data-nav="faq" data-i18n="nav.faq">FAQ</a></li>
+            <li><a data-nav="support" data-i18n="nav.support">Support</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n="footer.categories">Categories</h4>
+          <ul>
+            <li><a data-nav="shop:uc" data-i18n="nav.uc">UC Top-Up</a></li>
+            <li><a data-nav="shop:royale" data-i18n="nav.royale">Royale Pass</a></li>
+            <li><a data-nav="shop:accounts" data-i18n="nav.accounts">Accounts</a></li>
+            <li><a data-nav="shop:giftcards" data-i18n="nav.giftcards">Gift Cards</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n="footer.contact">Contact</h4>
+          <ul>
+            <li><a href="mailto:support@pubgstore.gg">support@pubgstore.gg</a></li>
+            <li><a data-nav="support">💬 Live Chat</a></li>
+            <li><a href="#" data-i18n="footer.terms">Terms</a></li>
+            <li><a href="#" data-i18n="footer.privacy">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> PUBG Store. <span data-i18n="footer.rights">All rights reserved.</span></span>
+        <span>🔒 Secure Payments • ⚡ Instant Delivery</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== Cart drawer ===== -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="drawer-head">
+      <h3 data-i18n="cart.title">Your Cart</h3>
+      <button class="modal-close" id="closeCart">✕</button>
+    </div>
+    <div class="drawer-body" id="cartBody"></div>
+    <div class="drawer-foot" id="cartFoot"></div>
+  </aside>
+
+  <!-- ===== Live chat ===== -->
+  <button class="chat-fab" id="chatFab" title="Live chat">💬</button>
+  <div class="chat-panel" id="chatPanel">
+    <div class="chat-head">
+      <span style="font-size:1.4rem">🎧</span>
+      <div style="flex:1">
+        <b data-i18n="chat.title">Live Support</b>
+        <div class="status"><span class="dot"></span><span data-i18n="chat.online">Online</span></div>
+      </div>
+      <button class="modal-close" id="closeChat" style="background:rgba(0,0,0,.15);border:none">✕</button>
+    </div>
+    <div class="chat-msgs" id="chatMsgs"></div>
+    <form class="chat-input" id="chatForm">
+      <input id="chatInput" placeholder="Type your message…" data-i18n-ph="chat.placeholder" autocomplete="off" />
+      <button type="submit">➤</button>
+    </form>
+  </div>
+
+  <!-- ===== Modal + toast mounts ===== -->
+  <div class="modal-wrap" id="modalWrap"><div class="backdrop" id="modalBackdrop"></div><div class="modal" id="modal"></div></div>
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
